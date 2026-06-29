@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCW 登录</title>
+    <title>使用CCW登录</title>
     <style>
         * {
             box-sizing: border-box;
@@ -97,7 +97,7 @@
                 borderRadius: '50%',
                 objectFit: 'contain'
             });
-            var titleText = ce('span', 'CCW 登录', titleBar, '');
+            var titleText = ce('span', '使用CCW登录CCWMORAN的服务', titleBar, '');
             Object.assign(titleText.style, {
                 color: '#f0f0f0',
                 fontSize: '20px',
@@ -201,7 +201,7 @@
                 borderTop: '1px solid #2a2a2a',
                 paddingTop: '14px'
             });
-            security.innerHTML = '这不是CCW官方登录页面也不用于登录CCW社区<br>它被用于使用您的CCW账号来登录CCWMORAN的服务<br>我们只会向您获取返回的token用于验证登录状态<br>不会储存、发送、获取您的账号密码';
+            security.innerHTML = '这不是CCW官方登录页面也不用于登录CCW社区<br>它被用于使用您的CCW账号来登录CCWMORAN的服务<br>我们只会向您获取返回的token用于验证登录状态<br>不会储存、泄露、获取您的账号密码';
 
             var footer = ce('div', '', modalContainer, 'c-modal-footer');
             Object.assign(footer.style, {
