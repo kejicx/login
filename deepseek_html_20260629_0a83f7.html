@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCW 登录</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: rgba(0,0,0,0.7);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+<body>
+    <script>
+        (function() {
+            function ce(tag, text, parent, className, type) {
+                var el = document.createElement(tag);
+                if (text) el[type == 'h' ? "innerHTML" : "innerText"] = text;
+                if (parent) parent.appendChild(el);
+                if (className) el.className = className;
+                return el;
+            }
+
+            var mask = ce('div', '', document.body, 'c-mask-container');
+            Object.assign(mask.style, {
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                background: 'rgba(0,0,0,0.7)',
+                zIndex: 100002,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                backdropFilter: 'blur(2px)'
+            });
+
+            var modalWrap = ce('div', '', mask, 'c-modal-wrap c-modal-has-title c-modal-enter-done');
+            Object.assign(modalWrap.style, {
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                width: '100%',
+                height: '100%',
+                pointerEvents: 'none'
+            });
+
+            var modalContainer = ce('div', '', modalWrap, 'c-modal-container c-modal-dark-container');
+            Object.assign(modalContainer.style, {
+                background: '#1A1A1A',
+                borderRadius: '16px',
+                padding: '0',
+                width: '100%',
+                maxWidth: '440px',
+                boxShadow: '0 20px 60px rgba(0,0,0,0.8)',
+                border: '1px solid #333',
+                pointerEvents: 'auto',
+                overflow: 'hidden'
+            });
+
+            var titleBar = ce('div', '', modalContainer, 'c-modal-title c-modal-dark-title');
+            Object.assign(titleBar.style, {
+                padding: '20px 24px 14px 24px',
+                borderBottom: '1px solid #2a2a2a',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px'
+            });
+            var logoWrap = ce('div', '', titleBar, 'logo-wrap');
+            Object.assign(logoWrap.style, {
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                background: '#2a2a2a',
+                padding: '4px',
+                flexShrink: 0
+            });
+            var logoImg = ce('img', '', logoWrap, '', 'h');
+            logoImg.src = 'https://m.ccw.site/community/images/logo-ccw.png';
+            logoImg.alt = 'CCW';
+            Object.assign(logoImg.style, {
+                width: '100%',
+                height: '100%',
+                display: 'block',
+                borderRadius: '50%',
+                objectFit: 'contain'
+            });
+            var titleText = ce('span', 'CCW 登录', titleBar, '');
+            Object.assign(titleText.style, {
+                color: '#f0f0f0',
+                fontSize: '20px',
+                fontWeight: '600',
+                letterSpacing: '0.3px'
+            });
+
+            var body = ce('div', '', modalContainer, 'c-modal-body c-modal-dark-body');
+            Object.assign(body.style, {
+                padding: '24px 24px 20px 24px'
+            });
+            var content = ce('div', '', body, 'c-modal-content');
+
+            var group1 = ce('div', '', content);
+            Object.assign(group1.style, { marginBottom: '18px' });
+            var label1 = ce('label', '账号', group1);
+            Object.assign(label1.style, {
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                color: '#ccc',
+                marginBottom: '6px'
+            });
+            var inputLogin = ce('input', '', group1);
+            inputLogin.type = 'text';
+            inputLogin.id = 'loginKey';
+            inputLogin.placeholder = '请输入账号';
+            inputLogin.required = true;
+            Object.assign(inputLogin.style, {
+                width: '100%',
+                padding: '12px 14px',
+                border: '1px solid #444',
+                borderRadius: '10px',
+                fontSize: '15px',
+                background: '#0d0d0d',
+                color: '#f0f0f0',
+                transition: 'border 0.2s, box-shadow 0.2s'
+            });
+            inputLogin.addEventListener('focus', function() {
+                this.style.borderColor = '#5cff6e';
+                this.style.boxShadow = '0 0 0 3px rgba(92, 255, 110, 0.15)';
+                this.style.background = '#111';
+            });
+            inputLogin.addEventListener('blur', function() {
+                this.style.borderColor = '#444';
+                this.style.boxShadow = 'none';
+                this.style.background = '#0d0d0d';
+            });
+
+            var group2 = ce('div', '', content);
+            Object.assign(group2.style, { marginBottom: '18px' });
+            var label2 = ce('label', '密码', group2);
+            Object.assign(label2.style, {
+                display: 'block',
+                fontSize: '14px',
+                fontWeight: '500',
+                color: '#ccc',
+                marginBottom: '6px'
+            });
+            var inputPass = ce('input', '', group2);
+            inputPass.type = 'password';
+            inputPass.id = 'password';
+            inputPass.placeholder = '请输入密码';
+            inputPass.required = true;
+            Object.assign(inputPass.style, {
+                width: '100%',
+                padding: '12px 14px',
+                border: '1px solid #444',
+                borderRadius: '10px',
+                fontSize: '15px',
+                background: '#0d0d0d',
+                color: '#f0f0f0',
+                transition: 'border 0.2s, box-shadow 0.2s'
+            });
+            inputPass.addEventListener('focus', function() {
+                this.style.borderColor = '#5cff6e';
+                this.style.boxShadow = '0 0 0 3px rgba(92, 255, 110, 0.15)';
+                this.style.background = '#111';
+            });
+            inputPass.addEventListener('blur', function() {
+                this.style.borderColor = '#444';
+                this.style.boxShadow = 'none';
+                this.style.background = '#0d0d0d';
+            });
+
+            var hiddenClient = ce('input', '', content);
+            hiddenClient.type = 'hidden';
+            hiddenClient.id = 'clientCode';
+            hiddenClient.value = 'STUDY_COMMUNITY';
+            var hiddenExtra = ce('input', '', content);
+            hiddenExtra.type = 'hidden';
+            hiddenExtra.id = 'extra';
+            hiddenExtra.value = '{"device":"Mac OS 10.15.7","browser":"Chrome 140","scene":null}';
+
+            var security = ce('div', '', content, 'security-note');
+            Object.assign(security.style, {
+                marginTop: '15px',
+                fontSize: '11px',
+                color: '#666',
+                textAlign: 'center',
+                borderTop: '1px solid #2a2a2a',
+                paddingTop: '14px'
+            });
+            security.innerHTML = '这不是CCW官方登录页面也不用于登录CCW社区<br>它被用于使用您的CCW账号来登录CCWMORAN的服务<br>我们只会向您获取返回的token用于验证登录状态<br>不会储存、发送、获取您的账号密码';
+
+            var footer = ce('div', '', modalContainer, 'c-modal-footer');
+            Object.assign(footer.style, {
+                padding: '12px 24px 24px 24px',
+                display: 'flex',
+                gap: '12px',
+                justifyContent: 'flex-end',
+                borderTop: '1px solid #2a2a2a'
+            });
+
+            var cancelBtn = ce('button', '取消', footer, 'btn-DxL3n btn-xmiddle-1XiJB btn-default-2wq9q c-modal-footer-button');
+            cancelBtn.type = 'button';
+            cancelBtn.id = 'cancelBtn';
+            Object.assign(cancelBtn.style, {
+                padding: '10px 24px',
+                border: '1px solid #555',
+                borderRadius: '10px',
+                fontSize: '15px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                background: 'transparent',
+                color: '#ccc',
+                transition: 'background 0.2s, border-color 0.2s',
+                flex: '0 1 auto'
+            });
+            cancelBtn.addEventListener('mouseenter', function() {
+                this.style.background = '#2a2a2a';
+                this.style.borderColor = '#777';
+            });
+            cancelBtn.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+                this.style.borderColor = '#555';
+            });
+            cancelBtn.addEventListener('click', function() {
+                history.back();
+            });
+
+            var submitBtn = ce('button', '登录', footer, 'btn-DxL3n btn-xmiddle-1XiJB btn-primary-2CEZZ c-modal-footer-button');
+            submitBtn.type = 'submit';
+            submitBtn.id = 'submitBtn';
+            Object.assign(submitBtn.style, {
+                padding: '10px 32px',
+                border: '1px solid #5cff6e',
+                borderRadius: '10px',
+                fontSize: '15px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                background: '#5cff6e',
+                color: '#0d0d0d',
+                transition: 'background 0.2s, border-color 0.2s',
+                flex: '0 1 auto'
+            });
+            submitBtn.addEventListener('mouseenter', function() {
+                if (!this.disabled) {
+                    this.style.background = '#7cff8e';
+                    this.style.borderColor = '#7cff8e';
+                }
+            });
+            submitBtn.addEventListener('mouseleave', function() {
+                if (!this.disabled) {
+                    this.style.background = '#5cff6e';
+                    this.style.borderColor = '#5cff6e';
+                }
+            });
+
+            var resultDiv = ce('div', '', modalContainer, 'result-area');
+            resultDiv.id = 'result';
+            Object.assign(resultDiv.style, {
+                margin: '0 24px 20px 24px',
+                padding: '14px',
+                borderRadius: '10px',
+                fontSize: '14px',
+                textAlign: 'center',
+                display: 'none',
+                border: '1px solid transparent'
+            });
+
+            submitBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+
+                var loginKey = document.getElementById('loginKey').value.trim();
+                var password = document.getElementById('password').value.trim();
+                var clientCode = document.getElementById('clientCode').value;
+                var extra = document.getElementById('extra').value;
+
+                if (!loginKey || !password) {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = '⚠️ 账号和密码不能为空';
+                    resultDiv.style.display = 'block';
+                    resultDiv.style.borderColor = '#6e2a2a';
+                    resultDiv.style.background = '#2a0f0f';
+                    resultDiv.style.color = '#fca5a5';
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = '登录中...';
+                cancelBtn.disabled = true;
+                resultDiv.style.display = 'none';
+                resultDiv.textContent = '';
+
+                var requestBody = { loginKey: loginKey, password: password, clientCode: clientCode, extra: extra };
+
+                try {
+                    var response = await fetch('https://sso.ccw.site/web/auth/login-by-password', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody)
+                    });
+
+                    var data;
+                    var contentType = response.headers.get('content-type');
+                    if (contentType && contentType.includes('application/json')) {
+                        data = await response.json();
+                    } else {
+                        data = await response.text();
+                        throw new Error('服务器返回非JSON格式');
+                    }
+
+                    if (response.ok && data.code === '200' && data.body && data.body.token) {
+                        var token = data.body.token;
+                        var encoded = btoa(token);
+                        resultDiv.className = 'success';
+                        resultDiv.innerHTML = `
+                            <div style="color:#86efac;">✅ 登录成功</div>
+                            <div style="font-weight:700;font-size:18px;margin-top:10px;word-break:break-all;font-family:monospace;color:#b0e0b0;">验证密钥：${encoded}</div>
+                            <button id="backBtn" style="margin-top:16px;padding:8px 24px;border:1px solid #5cff6e;border-radius:10px;background:transparent;color:#5cff6e;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;">返回</button>
+                        `;
+                        resultDiv.style.display = 'block';
+                        resultDiv.style.borderColor = '#2a6e3a';
+                        resultDiv.style.background = '#0f2a1a';
+                        resultDiv.style.color = '#86efac';
+
+                        document.getElementById('backBtn').addEventListener('click', function() {
+                            history.back();
+                        });
+                        document.getElementById('backBtn').addEventListener('mouseenter', function() {
+                            this.style.background = '#5cff6e';
+                            this.style.color = '#0d0d0d';
+                        });
+                        document.getElementById('backBtn').addEventListener('mouseleave', function() {
+                            this.style.background = 'transparent';
+                            this.style.color = '#5cff6e';
+                        });
+                    } else {
+                        var msg = data.msg || data.message || '登录失败，请检查账号密码';
+                        resultDiv.className = 'error';
+                        resultDiv.textContent = '❌ ' + msg;
+                        resultDiv.style.display = 'block';
+                        resultDiv.style.borderColor = '#6e2a2a';
+                        resultDiv.style.background = '#2a0f0f';
+                        resultDiv.style.color = '#fca5a5';
+                    }
+                } catch (error) {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = '❌ 请求异常：' + error.message;
+                    resultDiv.style.display = 'block';
+                    resultDiv.style.borderColor = '#6e2a2a';
+                    resultDiv.style.background = '#2a0f0f';
+                    resultDiv.style.color = '#fca5a5';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '登录';
+                    cancelBtn.disabled = false;
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    var active = document.activeElement;
+                    if (active && (active.id === 'loginKey' || active.id === 'password')) {
+                        submitBtn.click();
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
